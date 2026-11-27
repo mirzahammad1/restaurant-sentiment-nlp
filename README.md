@@ -1,150 +1,70 @@
-# Restaurant-Reviews-Sentiment-Analysis NLP Project
-**Text Classification Pipeline & Word Embedding Exploration**
+# Restaurant Reviews Sentiment Analysis (NLP)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![NLP](https://img.shields.io/badge/NLP-TF--IDF%20%7C%20Word2Vec-4B8BBE.svg)](https://scikit-learn.org/)
+
+An end-to-end **Natural Language Processing (NLP)** sentiment classification benchmark comparing **generative vs. discriminative** classifiers and **sparse (TF-IDF / Bag-of-Words) vs. dense (Word2Vec)** text representations on 1,000 balanced restaurant customer reviews.
 
 ---
 
-## 📌 Project Overview
+## NLP Pipeline
 
-This project implements an **end-to-end Natural Language Processing (NLP) pipeline** to automatically classify restaurant customer reviews as **positive** or **negative**.
-
-### 🎯 Real-World Use Case
-
-**Stakeholders:** Restaurant owners, food delivery platforms, customer experience teams
-
-**Problem:**
-Manually analyzing hundreds of customer reviews is time-consuming and error-prone.
-
-**Solution:**
-A machine-learning based sentiment classification system that:
-
-* Automatically labels reviews as positive or negative
-* Helps identify customer satisfaction trends
-* Supports data-driven service improvement decisions
-
-The project demonstrates and compares **generative vs discriminative models** and **sparse vs dense text representations**.
-
----
-
-## 📊 Dataset Description
-
-* **Dataset Name:** Restaurant Reviews Dataset
-* **File:** `Restaurant_Reviews.tsv`
-* **Source:** https://www.kaggle.com/datasets/mawro73/restaurant-reviews-for-nlp/data
-* **Format:** Tab-Separated Values (TSV)
-
-### Dataset Characteristics
-
-| Feature          | Description            |
-| ---------------- | ---------------------- |
-| Total Reviews    | 1,000                  |
-| Positive Reviews | 500                    |
-| Negative Reviews | 500                    |
-| Class Balance    | Perfectly balanced     |
-| Text Length      | Short customer reviews |
-
-### Columns
-
-| Column   | Description                                      |
-| -------- | ------------------------------------------------ |
-| `Review` | Customer review text                             |
-| `Liked`  | Sentiment label (`1` = Positive, `0` = Negative) |
-
----
-
-## ⚙️ Steps to Run the Project
-
-### 1️⃣ Environment Setup
-
-Install required Python libraries:
-
-```bash
-pip install pandas numpy scikit-learn nltk gensim matplotlib
+```mermaid
+flowchart LR
+    Raw["Reviews TSV (data/restaurant_reviews.tsv)"] --> Clean["Text Normalization (Lowercase, Regex, Stopwords, Lemmatization)"]
+    Clean --> Sparse["Sparse Features (BoW / TF-IDF 1-2 grams)"]
+    Clean --> Dense["Dense Embeddings (Word2Vec Document Vectors)"]
+    Sparse --> NB["Multinomial Naive Bayes (~77% Acc)"]
+    Sparse --> LR1["Logistic Regression (~80% Acc — Best)"]
+    Dense --> LR2["Logistic Regression (~73% Acc)"]
 ```
 
 ---
 
-### 2️⃣ Dataset Placement
+## Benchmark Results
 
-Ensure the dataset file is located at:
+| Model | Feature Representation | Accuracy |
+| :--- | :--- | :---: |
+| **Multinomial Naïve Bayes** | TF-IDF (Unigram + Bigram) | ~77% |
+| **Logistic Regression (Selected)** | **TF-IDF (Unigram + Bigram)** | **~80%** |
+| **Logistic Regression** | Word2Vec Embeddings | ~73% |
+
+**Key Takeaway**: Sparse TF-IDF features paired with Logistic Regression outperformed custom-trained Word2Vec embeddings on short, keyword-dense customer reviews while offering superior inference speed and feature-level interpretability.
+
+---
+
+## Project Structure
 
 ```text
-/mnt/data/Restaurant_Reviews.tsv
+restaurant-sentiment-nlp/
+├── data/
+│   └── restaurant_reviews.tsv          # 1,000 labeled reviews (500 positive / 500 negative)
+├── notebooks/
+│   └── sentiment_analysis_nlp.ipynb    # Preprocessing, feature engineering & model benchmark
+├── requirements.txt
+├── .gitignore
+├── LICENSE                             # MIT License
+└── README.md
 ```
 
-(Or update the path in the code if running locally.)
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/mirzahammad1/restaurant-sentiment-nlp.git
+cd restaurant-sentiment-nlp
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+jupyter notebook notebooks/sentiment_analysis_nlp.ipynb
+```
 
 ---
 
-### 3️⃣ Run the Notebook / Script
+## License
 
-Execute the code in the following order:
-
-1. **Load Dataset**
-2. **Exploratory Data Analysis (EDA)**
-3. **Text Preprocessing**
-
-   * Lowercasing
-   * Regex cleaning
-   * Stop-word removal
-   * Lemmatization
-4. **Feature Engineering**
-
-   * Bag-of-Words
-   * TF-IDF (unigram + bigram)
-   * Word2Vec document embeddings
-5. **Model Training**
-
-   * Multinomial Naïve Bayes
-   * Logistic Regression (sparse & dense)
-6. **Evaluation**
-
-   * Accuracy
-   * Precision
-   * Recall
-   * F1-Score
-
----
-
-### 4️⃣ Reproducibility
-
-* Random seed is fixed (`SEED = 42`)
-* Modular preprocessing and feature functions
-* Deterministic train-test split
-
----
-
-## 📈 Results Summary
-
-| Model                   | Feature Representation | Accuracy         |
-| ----------------------- | ---------------------- | ---------------- |
-| Multinomial Naïve Bayes | TF-IDF                 | ~0.77            |
-| Logistic Regression     | TF-IDF                 | **~0.80 (Best)** |
-| Logistic Regression     | Word2Vec               | ~0.73            |
-
-### Key Observations
-
-* **TF-IDF + Logistic Regression** achieved the best performance.
-* **Naïve Bayes** performed well due to short, keyword-driven reviews.
-* **Word2Vec embeddings** were less effective because of limited context in short texts.
-* Sparse models offered better **interpretability and speed**.
-
----
-
-## 🧠 Learning Outcomes
-
-* Built a reusable NLP preprocessing pipeline
-* Compared **generative vs discriminative** classifiers
-* Analyzed **sparse vs dense** text representations
-* Evaluated models using standard NLP metrics
-* Applied NLP concepts to a **real-world business problem**
-
----
-
-## 📎 Future Improvements
-
-* Use **pre-trained embeddings** (GloVe, FastText)
-* Add **Markov chain text generation**
-* Experiment with **BERT / sentence transformers**
-* Deploy as a **web app (Streamlit / Gradio)**
-
----
+This project is licensed under the [MIT License](LICENSE).

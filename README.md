@@ -1,3 +1,5 @@
+![Restaurant Sentiment NLP](assets/banner.png)
+
 # Restaurant Reviews Sentiment Analysis (NLP)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -62,6 +64,12 @@ pip install -r requirements.txt
 
 jupyter notebook notebooks/sentiment_analysis_nlp.ipynb
 ```
+
+---
+
+## Model Comparison Visual
+
+![NLP Model Benchmark](assets/model_benchmark.png)
 
 ---
 
